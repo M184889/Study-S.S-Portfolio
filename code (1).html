@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnPrime | Your Online Tutoring Solution</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the Inter font and a smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; /* Light gray background */
+            color: #343a40; /* Dark text */
+        }
+        .text-prime {
+            color: #4f46e5; /* Indigo-600 */
+        }
+        .bg-prime {
+            background-color: #4f46e5;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#4f46e5', /* Indigo-600 */
+                        'secondary': '#06b6d4', /* Cyan-500 */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-extrabold text-primary">
+                LearnPrime
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-6 lg:space-x-10">
+                <a href="#subjects" class="text-gray-600 hover:text-primary font-medium transition duration-300">Subjects</a>
+                <a href="#tutors" class="text-gray-600 hover:text-primary font-medium transition duration-300">Our Tutors</a>
+                <a href="#pricing" class="text-gray-600 hover:text-primary font-medium transition duration-300">Pricing</a>
+                <a href="#contact" class="text-gray-600 hover:text-primary font-medium transition duration-300">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-button" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition duration-300 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <a href="#subjects" class="block py-3 px-4 text-gray-600 hover:bg-gray-50 transition duration-300" onclick="closeMenu()">Subjects</a>
+            <a href="#tutors" class="block py-3 px-4 text-gray-600 hover:bg-gray-50 transition duration-300" onclick="closeMenu()">Our Tutors</a>
+            <a href="#pricing" class="block py-3 px-4 text-gray-600 hover:bg-gray-50 transition duration-300" onclick="closeMenu()">Pricing</a>
+            <a href="#contact" class="block py-3 px-4 text-gray-600 hover:bg-gray-50 transition duration-300" onclick="closeMenu()">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="py-20 md:py-32 bg-primary text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl sm:text-6xl font-extrabold mb-4 leading-tight">
+                    Master Any Subject. Achieve More.
+                </h1>
+                <p class="text-xl sm:text-2xl font-light mb-8 max-w-3xl mx-auto">
+                    One-on-one, personalized tutoring from certified experts, right from your home.
+                </p>
+                <button onclick="showEnrollMessage()" class="inline-block px-10 py-4 bg-secondary text-lg text-white font-semibold rounded-full shadow-xl hover:bg-cyan-400 transition duration-300 transform hover:scale-105">
+                    Find Your Perfect Tutor Today
+                </button>
+                <p id="enroll-message" class="mt-4 text-lg text-yellow-300 hidden">
+                    Success! Check your email for scheduling details.
+                </p>
+            </div>
+        </section>
+
+        <!-- Subjects Section -->
+        <section id="subjects" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center text-primary mb-12">
+                    Expert Help in Every Major Subject
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Subject Card 1: Math -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-primary">
+                        <div class="text-5xl text-primary mb-4 text-center">
+                            <!-- Math Icon (Inline SVG for simplicity) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h-2V9h4v8z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2">Mathematics</h3>
+                        <p class="text-gray-600 text-center text-sm">From Algebra to Calculus, master complex equations and problem-solving skills with dedicated math experts.</p>
+                    </div>
+
+                    <!-- Subject Card 2: Science -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-secondary">
+                        <div class="text-5xl text-secondary mb-4 text-center">
+                            <!-- Science Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L6 22h12L12 2zm-1.5 6l.5 2h2l.5-2H18L12 4 6 8h4.5zM12 18l.5-2h2l.5 2H18L12 20 6 18h4.5z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2">Science & Biology</h3>
+                        <p class="text-gray-600 text-center text-sm">Get hands-on understanding in Physics, Chemistry, and AP Biology. Perfect for exam prep and lab reports.</p>
+                    </div>
+
+                    <!-- Subject Card 3: Coding -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-primary">
+                        <div class="text-5xl text-primary mb-4 text-center">
+                            <!-- Code Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" viewBox="0 0 24 24" fill="currentColor"><path d="M14.6 16.6l-1.2 1.2c-.39.39-1.02.39-1.41 0l-5.6-5.6c-.39-.39-.39-1.02 0-1.41l5.6-5.6c.39-.39 1.02-.39 1.41 0l1.2 1.2c.39.39.39 1.02 0 1.41L10.9 12l3.7 3.7c.39.39.39 1.02 0 1.41zM20 12c0-4.41-3.59-8-8-8S4 7.59 4 12s3.59 8 8 8 8-3.59 8-8zm-2 0c0 3.31-2.69 6-6 6s-6-2.69-6-6 2.69-6 6-6 6 2.69 6 6z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2">Programming</h3>
+                        <p class="text-gray-600 text-center text-sm">Introduction to Python, JavaScript, and advanced data structures. Build foundational coding skills for the future.</p>
+                    </div>
+
+                    <!-- Subject Card 4: Writing -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-secondary">
+                        <div class="text-5xl text-secondary mb-4 text-center">
+                            <!-- Writing Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2">Essay Writing</h3>
+                        <p class="text-gray-600 text-center text-sm">Develop clear, persuasive writing for essays, college applications, and technical documentation with expert feedback.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Tutors Section (Mock Testimonials/Profiles) -->
+        <section id="tutors" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center text-primary mb-12">
+                    Meet Our Certified Experts
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Tutor 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-secondary text-center">
+                        <img src="https://placehold.co/100x100/94a3b8/ffffff?text=SA" alt="Saira Arshad" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-gray-100">
+                        <h3 class="text-xl font-bold text-gray-800">Saira Arshad</h3>
+                        <p class="text-primary font-medium mb-2">Programmer & Essay Writing</p>
+                        <p class="text-gray-600 text-sm mb-2"><strong>Email:</strong> user74malik@gmail.com</p>
+                        <p class="text-gray-600 text-sm mb-2"><strong>Phone:</strong> 0341-7626067</p>
+                        <p class="text-gray-600 text-sm italic">"Saira made complex programming and writing tasks so easy to understand. Highly recommended!" - Student Review</p>
+                    </div>
+
+                    <!-- Tutor 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-primary text-center">
+                        <img src="https://placehold.co/100x100/94a3b8/ffffff?text=SA" alt="Samra Abrar" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-gray-100">
+                        <h3 class="text-xl font-bold text-gray-800">Samra Abrar</h3>
+                        <p class="text-primary font-medium mb-2">Science and Mathematics</p>
+                        <p class="text-gray-600 text-sm mb-2"><strong>Email:</strong> sureeyabibi308@gmail.com</p>
+                        <p class="text-gray-600 text-sm mb-2"><strong>Phone:</strong> 0319-6175187</p>
+                        <p class="text-gray-600 text-sm italic">"Samra's guidance on science and math was exceptional. I improved tremendously!" - Parent Review</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center text-primary mb-12">
+                    Simple, Transparent Pricing
+                </h2>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    
+                    <!-- Pricing Card 1: Standard -->
+                    <div class="p-8 border border-gray-200 rounded-xl shadow-lg text-center bg-white">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-800">Standard Plan</h3>
+                        <p class="text-gray-500 mb-4">Great for quick refreshers and homework help.</p>
+                        <p class="text-5xl font-extrabold text-primary mb-6">$45<span class="text-xl text-gray-500 font-normal">/hr</span></p>
+                        <ul class="text-gray-600 space-y-3 mb-8 text-left mx-auto max-w-xs">
+                            <li class="flex items-center">
+                                <span class="text-secondary mr-2">✓</span> Pay-as-you-go sessions
+                            </li>
+                            <li class="flex items-center">
+                                <span class="text-secondary mr-2">✓</span> Basic lesson materials
+                            </li>
+                            <li class="flex items-center">
+                                <span class="text-secondary mr-2">✓</span> Standard tutor matching
+                            </li>
+                        </ul>
+                        <a href="#contact" class="inline-block w-full py-3 border border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-white transition duration-300">
+                            Book Now
+                        </a>
+                    </div>
+
+                    <!-- Pricing Card 2: Premium (Featured) -->
+                    <div class="p-8 border-4 border-primary rounded-xl shadow-2xl text-center bg-white transform scale-105">
+                        <span class="inline-block bg-primary text-white text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">Most Popular</span>
+                        <h3 class="text-3xl font-bold mb-2 text-gray-800">Premium Package</h3>
+                        <p class="text-gray-500 mb-4">For ongoing support and deep subject mastery.</p>
+                        <p class="text-6xl font-extrabold text-primary mb-6">$40<span class="text-xl text-gray-500 font-normal">/hr</span></p>
+                        <ul class="text-gray-600 space-y-3 mb-8 text-left mx-auto max-w-xs">
+                            <li class="flex items-center">
+                                <span class="text-secondary mr-2">✓</span> *10-hour block discount*
+                            </li>
+                            <li class="flex items-center">
+                                <span class="text-secondary mr-2">✓</span> Custom progress tracking
+                            </li>
+                            <li class="flex items-center">
+                                <span class="text-secondary mr-2">✓</span> Priority scheduling & follow-ups
+                            </li>
+                            <li class="flex items-center">
+                                <span class="text-secondary mr-2">✓</span> Access to premium resources
+                            </li>
+                        </ul>
+                        <a href="#contact" class="inline-block w-full py-4 bg-primary text-white rounded-lg font-bold hover:bg-indigo-700 transition duration-300 shadow-md">
+                            Start Saving
+                        </a>
+                    </div>
+
+                    <!-- Pricing Card 3: Elite -->
+                    <div class="p-8 border border-gray-200 rounded-xl shadow-lg text-center bg-white">
+                        <h3 class="text-2xl font-bold mb-2 text-gray-800">Elite Coaching</h3>
+                        <p class="text-gray-500 mb-4">Dedicated mentorship for competitive goals.</p>
+                        <p class="text-5xl font-extrabold text-primary mb-6">$60<span class="text-xl text-gray-500 font-normal">/hr</span></p>
+                        <ul class="text-gray-600 space-y-3 mb-8 text-left mx-auto max-w-xs">
+                            <li class="flex items-center">
+                                <span class="text-secondary mr-2">✓</span> *Test Prep Specialist*
+                            </li>
+                            <li class="flex items-center">
+                                <span class="text-secondary mr-2">✓</span> Weekly performance reports
+                            </li>
+                            <li class="flex items-center">
+                                <span class="text-secondary mr-2">✓</span> 24/7 chat support
+                            </li>
+                        </ul>
+                        <a href="#contact" class="inline-block w-full py-3 border border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-white transition duration-300">
+                            Inquire
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Banner -->
+        <section class="py-12 bg-secondary text-white">
+            <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between text-center md:text-left">
+                <h3 class="text-3xl font-bold mb-4 md:mb-0">Ready to boost your grades?</h3>
+                <a href="#contact" class="px-8 py-3 bg
